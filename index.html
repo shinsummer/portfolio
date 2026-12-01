@@ -25,8 +25,8 @@
   --display:"Jalnan","Noto Sans KR",sans-serif;
   color-scheme:light;
 }
-@font-face{font-family:"Jalnan";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_four@master/JalnanOTF00.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
-h1,h2,h3,.brand b,.kpi .num,.intro h2,footer.site b,.qa .q span,.more-btn a,.eyebrow{font-family:var(--display);font-weight:400!important;letter-spacing:0!important}
+@font-face{font-family:"Galmuri11";src:url("https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Galmuri11";src:url("https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+h1,h2,h3,.brand b,.kpi .num,.intro h2,footer.site b,.qa .q span,.more-btn a,.eyebrow{font-family:var(--display);letter-spacing:0!important}
 *{box-sizing:border-box}
 html,body{margin:0}
 html{scroll-behavior:smooth}
@@ -220,6 +220,99 @@ footer.site b{display:block;color:var(--accent);font-size:18px;font-weight:800;m
   *{transition:none!important}
   .intro .inner{animation:none}
 }
+
+/* ===== GAME THEME: 픽셀 숲 RPG ===== */
+:root{--bg:#07122b;--surface:#0f2147;--ink:#eaf2ff;--muted:#9fb3d9;--line:#1f3b70;--accent:#ffd23f;--teal:#3fd0c9;--red:#ff5964;--edge:#050b1f;--card-a:#1b4a85;--card-b:#112a55;--accent-soft:rgba(255,210,63,.14);--font:"Galmuri11","Apple SD Gothic Neo",sans-serif;--display:"Galmuri11","Apple SD Gothic Neo",sans-serif;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-size:15px;line-height:1.8;letter-spacing:0;-webkit-font-smoothing:none}
+h1,h2,h3,.brand b,.intro h2,.eyebrow{font-weight:700!important}
+img,.ico,.spr{image-rendering:pixelated}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:0}
+.px,.card,.proj,.pbar a,.c-card,.hud,.c-card button{box-shadow:-4px 0 0 var(--edge),4px 0 0 var(--edge),0 -4px 0 var(--edge),0 4px 0 var(--edge),inset 0 0 0 3px rgba(127,180,255,.28),8px 10px 0 rgba(0,0,0,.35)}
+.notice{background:#2a2300;color:var(--accent)}
+.notice button{border-radius:0}
+.ph{border-radius:0}
+/* HUD 헤더 */
+header.top{background:rgba(5,11,31,.92);backdrop-filter:none;border-bottom:4px solid var(--edge);box-shadow:0 2px 0 var(--teal)}
+header.top .wrap{height:72px;justify-content:space-between;gap:16px}
+.brand b{color:#fff;font-size:20px;text-shadow:2px 2px 0 var(--edge)}
+.brand .ava{width:28px;height:38px;background:url(g-hero.png) center/contain no-repeat;image-rendering:pixelated}
+.pill{background:transparent;border-radius:0;padding:0;gap:6px;font-size:12px}
+.pill span{border-radius:0;color:var(--teal);border:2px solid var(--teal);padding:2px 8px}
+.pill span.on{background:var(--accent);border-color:var(--accent);color:var(--edge)}
+.hud{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--accent);background:#0b1a3d;padding:6px 12px;margin:4px}
+.hud .hearts{color:var(--red);letter-spacing:2px}
+/* 히어로(첫 화면) */
+.head.scene{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:470px;padding:0;display:grid;place-content:center;justify-items:center;background:#0a1a3e url(g-forest.png) center bottom/auto 100% repeat-x;image-rendering:pixelated;overflow:hidden;border-bottom:4px solid var(--edge)}
+.scene .eyebrow{font-size:13px;color:var(--edge);background:var(--accent);padding:4px 10px;letter-spacing:.06em}
+.scene h1{color:#fff;font-size:clamp(26px,4.4vw,46px);line-height:1.45;margin-top:22px;letter-spacing:0;text-shadow:3px 0 0 var(--edge),-3px 0 0 var(--edge),0 3px 0 var(--edge),0 -3px 0 var(--edge),3px 3px 0 var(--edge),-3px 3px 0 var(--edge),3px -3px 0 var(--edge),-3px -3px 0 var(--edge),0 7px 0 rgba(0,0,0,.45)}
+.scene h1{margin-bottom:170px}
+.party{position:absolute;left:50%;bottom:calc(470px * 14 / 150);transform:translateX(-50%);display:flex;align-items:flex-end;gap:18px}
+.spr{display:block;background-position:center;background-size:contain;background-repeat:no-repeat}
+.spr.hero{width:64px;height:88px;background-image:url(g-hero.png);animation:bob .8s steps(2) infinite}
+.spr.slime{width:48px;height:36px;background-image:url(g-slime.png);animation:hop 1.2s steps(3) infinite}
+.spr.chest{width:48px;height:40px;background-image:url(i-chest.png)}
+.bubble{position:absolute;left:50%;bottom:104px;transform:translateX(-68%);white-space:nowrap;background:#fff;color:var(--edge);font-size:12px;padding:4px 10px;box-shadow:-3px 0 0 var(--edge),3px 0 0 var(--edge),0 -3px 0 var(--edge),0 3px 0 var(--edge)}
+.bubble::after{content:"";position:absolute;left:24px;bottom:-9px;width:6px;height:6px;background:#fff;box-shadow:0 3px 0 var(--edge),3px 0 0 var(--edge),-3px 0 0 var(--edge)}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes hop{33%{transform:translateY(-8px) scaleX(.9)}66%{transform:translateY(0) scaleX(1.1)}}
+@keyframes blink{50%{opacity:0}}
+.board{text-align:center;margin:56px 0 28px}
+.board b{display:inline-block;font-size:22px;color:var(--accent);text-shadow:2px 2px 0 var(--edge)}
+/* 퀘스트 카드 */
+.cards{gap:24px}.col{gap:24px}
+.card{border-radius:0;margin:4px;padding:22px 22px;transition:transform .12s steps(2),background-color .12s}
+.card.l{background:var(--card-a)}.card.d{background:var(--card-b)}
+.card .qn{display:block;font-size:12px;color:var(--accent);letter-spacing:.08em;margin-bottom:8px}
+.card .sub{color:#bcd0f2;font-size:12.5px;font-weight:400}
+.card h3{color:#fff;font-size:20px;text-shadow:2px 2px 0 var(--edge)}
+.card .ico{width:60px;height:60px;right:18px;bottom:16px;font-size:0;filter:drop-shadow(4px 4px 0 rgba(0,0,0,.35));background-position:center;background-size:contain;background-repeat:no-repeat;image-rendering:pixelated}
+.card .arrow{left:22px;right:auto;bottom:18px;font-size:12px;color:var(--accent)}
+.card .arrow::after{content:" START"}
+.card:hover,.card:focus-visible{transform:translateY(-6px);box-shadow:-4px 0 0 var(--edge),4px 0 0 var(--edge),0 -4px 0 var(--edge),0 4px 0 var(--edge),inset 0 0 0 3px var(--accent),8px 14px 0 rgba(0,0,0,.4)}
+.card.l:hover,.card.l:focus-visible,.card.d:hover,.card.d:focus-visible{background:#22579b}
+.card:hover .ico,.card:focus-visible .ico{opacity:1;transform:none;animation:bob .5s steps(2) infinite}
+.card:hover .arrow,.card:focus-visible .arrow{animation:blink .8s steps(2) infinite}
+.i-chart{background-image:url(i-chart.png)}.i-trophy{background-image:url(i-trophy.png)}.i-compass{background-image:url(i-compass.png)}.i-chat{background-image:url(i-chat.png)}.i-glass{background-image:url(i-glass.png)}.i-heart{background-image:url(i-heart.png)}.i-map{background-image:url(i-map.png)}.i-letter{background-image:url(i-letter.png)}
+/* 퀘스트 상세 */
+.pbar a{border:0;border-radius:0;background:var(--card-a);color:#fff;margin:4px;font-size:13px}
+.pbar a:hover{color:var(--edge);background:var(--accent)}
+.pbar .count{color:var(--accent);font-size:15px;text-shadow:2px 2px 0 var(--edge)}
+.proj,.plist .proj{border-radius:0;background:var(--surface);margin:4px}
+.proj .meta{color:var(--teal);font-size:13px}
+.proj .meta::before{content:"▶ "}
+.proj h3,.plist .proj h3{color:#fff;text-shadow:3px 3px 0 var(--edge)}
+.proj h3 .pre{color:var(--muted);font-family:var(--font);text-shadow:none}
+.star b{color:var(--accent)}
+.star>div{align-items:start}
+.star>div>b{display:inline-block;text-align:center;font-size:13px;color:var(--edge);padding:2px 0;box-shadow:2px 2px 0 var(--edge)}
+.star>div:nth-child(1)>b{background:var(--red)}.star>div:nth-child(2)>b{background:var(--teal)}.star>div:nth-child(3)>b{background:var(--accent)}
+.pts{color:#dbe6fb}
+.pts li::marker{color:var(--teal)}
+.galh{color:var(--accent);border-bottom:4px solid var(--teal);text-shadow:2px 2px 0 var(--edge)}
+.shot figcaption{color:var(--teal);font-size:14px}
+.shot img{border-radius:0;border:3px solid var(--edge);background:#0b1a3d;box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+.gnote{color:var(--muted)}
+/* 연락처 */
+.c-card{border-radius:0;margin:4px}
+.c-card.l{background:var(--card-a)}.c-card.d{background:var(--card-b)}
+.c-card .sub{color:var(--accent)}
+.c-card button{border:0;border-radius:0;background:var(--accent);color:var(--edge)}
+#v-contact .eyebrow{color:var(--edge);background:var(--accent);display:inline-block;padding:4px 10px;font-size:13px}
+#v-contact h1{color:#fff;text-shadow:3px 3px 0 var(--edge)}
+.credit{color:var(--muted)}
+/* 시작 화면 */
+.intro{background:#050b1f url(g-forest.png) center bottom/auto 100% repeat-x;image-rendering:pixelated}
+.intro::before{content:"";position:absolute;inset:0;background:rgba(5,11,31,.55)}
+.intro .inner{position:relative}
+.intro .badge{border-radius:0;background:var(--accent);color:var(--edge);letter-spacing:.08em}
+.intro .spr.hero{width:80px;height:110px}
+.intro h2{color:#fff;text-shadow:3px 3px 0 var(--edge);line-height:1.5}
+.intro h2 em{color:var(--accent)}
+.intro .press{color:var(--teal);font-size:16px;animation:blink 1s steps(2) infinite}
+.intro p{color:var(--muted)}
+@media (max-width:980px){header.top .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px}}
+@media (max-width:560px){.head.scene{height:440px}.scene h1{margin-bottom:150px}.party{bottom:calc(440px * 14 / 150)}.pill{display:inline-flex}.pill span:last-child{display:none}.card{margin:4px 8px}}
+@media (prefers-reduced-motion:reduce){.spr,.card .ico,.intro .press,.card .arrow{animation:none!important}}
 </style>
 </head>
 <body>
@@ -227,9 +320,11 @@ footer.site b{display:block;color:var(--accent);font-size:18px;font-weight:800;m
 <!-- 입장 축하 화면: 사이트를 열면 컨페티와 함께 약 2.8초 보이고 사라집니다. 클릭하면 바로 넘어갑니다 -->
 <div class="intro" id="intro" role="dialog" aria-label="환영 인사">
   <div class="inner">
-    <span class="badge">TALENT FOUND</span>
-    <h2>🎉 <em>인재</em>를 발견하신 걸<br>축하드립니다!</h2>
-    <p>잠시 후 포트폴리오로 이동합니다 · 클릭하면 바로 이동</p>
+    <span class="badge">TALENT FOUND!</span>
+    <span class="spr hero" aria-hidden="true"></span>
+    <h2><em>인재</em>를 발견하신 걸<br>축하드립니다!</h2>
+    <p class="press">PRESS START ▶</p>
+    <p>클릭하거나 Enter 를 누르면 바로 시작</p>
   </div>
 </div>
 
@@ -240,35 +335,38 @@ footer.site b{display:block;color:var(--accent);font-size:18px;font-weight:800;m
 </div></div>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="#home"><b>신수경</b><span class="pill"><span>HR Manager</span><span class="on">Portfolio</span></span></a>
+  <a class="brand" href="#home"><span class="ava" aria-hidden="true"></span><b>신수경</b><span class="pill"><span>HR 담당자</span><span class="on">Portfolio</span></span></a>
+  <div class="hud" aria-label="퀘스트 7개"><span class="hearts" aria-hidden="true">♥♥♥</span><span>QUEST × 7</span></div>
 </div></header>
 
 <main class="wrap">
 
   <!-- ===== 홈 ===== -->
   <section class="view" id="v-home">
-    <div class="head">
-      <div class="eyebrow eyebrow-lg">HR</div>
-      <h1>준비된 인재 신수경의<br>역량을 소개합니다.</h1>
+    <div class="head scene">
+      <div class="eyebrow">▶ NEW PARTY MEMBER</div>
+      <h1>최고의 조직을 함께 만들<br>HR 담당자 신수경입니다!</h1>
+      <div class="party" aria-hidden="true"><span class="bubble">함께 모험을 떠나요!</span><span class="spr hero"></span><span class="spr slime"></span><span class="spr chest"></span></div>
     </div>
+    <div class="board"><b>★ QUEST BOARD ★</b></div>
 
     <!-- 카드 한 장 = 프로젝트 맛보기. href 의 #p-… 는 포트폴리오 페이지의 같은 id 로 이동합니다 -->
     <div class="cards">
       <div class="col">
-        <a class="card l" href="#p-dashboard"><div class="sub">구성원 인사 정보를 한번에 관리하는</div><h3>HR 대시보드 구축</h3><span class="ico" aria-hidden="true">📊</span><span class="arrow" aria-hidden="true">→</span></a>
-        <a class="card d" href="#p-workshop"><div class="sub">전사 행사의 비용 대비 효과를 분석한</div><h3>워크샵 임팩트<br>리포트</h3><span class="ico" aria-hidden="true">📈</span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="card l" href="#p-dashboard"><div class="sub">구성원 인사 정보를 한번에 관리하는</div><h3>HR 대시보드 구축</h3><span class="ico i-chart" aria-hidden="true"></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="card d" href="#p-workshop"><div class="sub">전사 행사의 비용 대비 효과를 분석한</div><h3>워크샵 임팩트<br>리포트</h3><span class="ico i-trophy" aria-hidden="true"></span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <div class="col off">
-        <a class="card d" href="#p-onboarding"><div class="sub">신규입사자를 위한</div><h3>온보딩 프로세스 개선</h3><span class="ico" aria-hidden="true">🧭</span><span class="arrow" aria-hidden="true">→</span></a>
-        <a class="card l" href="#p-ai"><div class="sub">업무의 생산성을 높이는</div><h3>슬랙 도입 및<br>소프트 보딩 총괄</h3><span class="ico" aria-hidden="true">🤖</span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="card d" href="#p-onboarding"><div class="sub">신규입사자를 위한</div><h3>온보딩 프로세스 개선</h3><span class="ico i-compass" aria-hidden="true"></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="card l" href="#p-ai"><div class="sub">업무의 생산성을 높이는</div><h3>슬랙 도입 및<br>소프트 보딩 총괄</h3><span class="ico i-chat" aria-hidden="true"></span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <div class="col">
-        <a class="card l" href="#p-bench"><div class="sub">업계 인원·조직을 비교 분석한</div><h3>뷰티 업계 벤치마크</h3><span class="ico" aria-hidden="true">🔍</span><span class="arrow" aria-hidden="true">→</span></a>
-        <a class="card d" href="#p-culture"><div class="sub">구성원의 목소리를 반영하는</div><h3>조직문화 프로그램 기획 및 운영</h3><span class="ico" aria-hidden="true">💬</span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="card l" href="#p-bench"><div class="sub">업계 인원·조직을 비교 분석한</div><h3>뷰티 업계 벤치마크</h3><span class="ico i-glass" aria-hidden="true"></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="card d" href="#p-culture"><div class="sub">구성원의 목소리를 반영하는</div><h3>조직문화 프로그램 기획 및 운영</h3><span class="ico i-heart" aria-hidden="true"></span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <div class="col off">
-        <a class="card d" href="#p-map"><div class="sub">점심 고민을 덜어주는<br>사내 서비스</div><h3>강남 맛지도 앱<br>개발</h3><span class="ico" aria-hidden="true">🗺️</span><span class="arrow" aria-hidden="true">→</span></a>
-        <a class="card l" href="#contact"><div class="sub">함께 일할 기회를 기다리는</div><h3>Contact</h3><ul><li>이메일</li><li>링크드인</li></ul><span class="ico" aria-hidden="true">📮</span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="card d" href="#p-map"><div class="sub">점심 고민을 덜어주는<br>사내 서비스</div><h3>강남 맛지도 앱<br>개발</h3><span class="ico i-map" aria-hidden="true"></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="card l" href="#contact"><div class="sub">함께 일할 기회를 기다리는</div><h3>Contact</h3><ul><li>이메일</li><li>링크드인</li></ul><span class="ico i-letter" aria-hidden="true"></span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
 
@@ -296,7 +394,7 @@ footer.site b{display:block;color:var(--accent);font-size:18px;font-weight:800;m
   <section class="view" id="v-contact">
     <div class="pbar"><a href="#home" class="back">← 처음으로</a></div>
     <div class="head">
-      <div class="eyebrow">Contact</div>
+      <div class="eyebrow">SAVE POINT · Contact</div>
       <h1>함께 일할 기회를<br>기다리고 있습니다.</h1>
     </div>
     <!-- 공개해도 되는 연락처만 넣으세요 -->
@@ -306,7 +404,7 @@ footer.site b{display:block;color:var(--accent);font-size:18px;font-weight:800;m
     </div>
   </section>
 
-  <p class="credit">이 사이트에는 ㈜여기어때컴퍼니가 제공한 여기어때 잘난체가 적용되어 있습니다.</p>
+  <p class="credit">이 사이트에는 갈무리(Galmuri) 픽셀 폰트(SIL OFL 1.1)가 적용되어 있습니다.</p>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
@@ -324,7 +422,7 @@ footer.site b{display:block;color:var(--accent);font-size:18px;font-weight:800;m
   intro.addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Enter')close()});
   if(!reduce&&typeof confetti==='function'){
-    var opt={zIndex:60,colors:['#F7323F','#141414','#ff9aa2','#ffd166','#ffffff'],disableForReducedMotion:true};
+    var opt={zIndex:60,shapes:['square'],flat:true,colors:['#ffd23f','#3fd0c9','#ff5964','#b6fff6','#ffffff'],disableForReducedMotion:true};
     confetti(Object.assign({particleCount:120,spread:90,startVelocity:55,origin:{y:.65}},opt));
     var end=Date.now()+1000;
     (function frame(){
@@ -333,7 +431,7 @@ footer.site b{display:block;color:var(--accent);font-size:18px;font-weight:800;m
       if(Date.now()<end&&!done)requestAnimationFrame(frame);
     })();
   }
-  setTimeout(close,reduce?1000:1800);
+  setTimeout(close,reduce?1000:2600);
 })();
 
 /* 화면 전환: 처음 화면 #home, 프로젝트 하나씩 #p-…, 연락처 #contact */
@@ -347,7 +445,7 @@ footer.site b{display:block;color:var(--accent);font-size:18px;font-weight:800;m
       var idx=0;
       projs.forEach(function(p,k){var on=p.id===h;p.hidden=!on;if(on)idx=k});
       crumb=projs[idx].querySelector('h3').textContent;
-      document.getElementById('pCount').textContent=String(idx+1).padStart(2,'0')+' / '+String(projs.length).padStart(2,'0');
+      document.getElementById('pCount').textContent='QUEST '+String(idx+1).padStart(2,'0')+' / '+String(projs.length).padStart(2,'0');
       document.getElementById('pPrev').href='#'+projs[(idx-1+projs.length)%projs.length].id;
       document.getElementById('pNext').href='#'+projs[(idx+1)%projs.length].id;
     }else if(h==='contact'){view='contact';crumb='Contact'}
@@ -371,6 +469,16 @@ footer.site b{display:block;color:var(--accent);font-size:18px;font-weight:800;m
       function show(m){btn.textContent=m;setTimeout(function(){btn.textContent=label},1500)}
       try{navigator.clipboard.writeText(t).then(function(){show('복사됨')},function(){show('복사 안 됨')})}catch(e){show('복사 안 됨')}
     });
+  });
+})();
+</script>
+<script>
+/* 게임 요소: 카드에 퀘스트 번호 붙이기 */
+(function(){
+  var projs=[].slice.call(document.querySelectorAll('.proj')).map(function(p){return p.id});
+  [].slice.call(document.querySelectorAll('.card')).forEach(function(c){
+    var i=projs.indexOf(c.getAttribute('href').slice(1));
+    c.insertAdjacentHTML('afterbegin','<span class="qn">'+(i<0?'SAVE POINT':'QUEST '+String(i+1).padStart(2,'0'))+'</span>');
   });
 })();
 </script>
