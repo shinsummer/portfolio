@@ -328,11 +328,6 @@ header.top .wrap{height:72px;justify-content:space-between;gap:16px}
   </div>
 </div>
 
-<!-- 안내 띠: 내용을 다 채운 뒤 이 div 를 지우세요 -->
-<div class="notice"><div class="wrap">
-  <span>주황색 표시 부분이 채워 넣을 자리입니다.</span>
-  <button type="button" id="toggleClean">표시 숨기고 미리보기</button>
-</div></div>
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#home"><span class="ava" aria-hidden="true"></span><b>신수경</b><span class="pill"><span>HR 담당자</span><span class="on">Portfolio</span></span></a>
@@ -453,7 +448,6 @@ header.top .wrap{height:72px;justify-content:space-between;gap:16px}
   }
   window.addEventListener('hashchange',route);
   route();
-  document.getElementById('toggleClean').addEventListener('click',function(){document.body.classList.add('clean')});
   document.querySelectorAll('.gtab').forEach(function(b){
     b.addEventListener('click',function(){
       document.querySelectorAll('.gtab').forEach(function(x){x.classList.toggle('on',x===b)});
