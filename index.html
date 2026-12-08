@@ -339,6 +339,18 @@ header.top .wrap{height:70px;justify-content:space-between;gap:14px}
 @media (max-width:560px){.head.scene{height:660px;background-position:center bottom,calc(50% + 150px) 200px,0 0,0 0,0 0;background-size:max(1200px,100%) 200px,110px,600px 400px,auto,auto}.head.scene::after{display:none}.scene .eyebrow{margin-top:26px}.pill{display:inline-flex}.pill span:last-child{display:none}.card{margin:0 10px}.lv i{width:80px}.party{gap:10px}.spr.hero{width:104px;height:122px}.bubble{bottom:228px;transform:translateX(-80%)}.pops span:nth-child(1){left:auto;right:16px;bottom:250px}.pops span:nth-child(2){left:auto;right:16px;bottom:190px}.pops span:nth-child(3){left:16px;bottom:250px}.board::before,.board::after{display:none}.board b{padding:0}}
 @media (prefers-reduced-motion:reduce){.spr,.pops span,.card .ico,.load i,.head.scene::before,.head.scene::after,.intro::before,.board::before,.board::after{animation:none!important}.load i{width:100%}}
 
+/* 첫 화면 축소: 포트폴리오 보드가 바로 보이도록 */
+.head.scene{height:300px;background-size:max(1200px,100%) 200px,150px,600px 400px,auto,auto;background-position:center bottom -60px,calc(50% + 420px) 20px,0 0,0 0,0 0}
+.head.scene::before{width:520px;height:520px;margin-left:-260px;bottom:-140px;opacity:.6}
+.head.scene::after,.bubble,.pops{display:none}
+.scene .eyebrow{margin-top:22px;font-size:12px;padding:2px 14px}
+.scene h1{font-size:clamp(26px,3.6vw,40px);margin-top:12px}
+.lv{margin-top:14px}
+.party{left:calc(50% - 470px);bottom:26px;transform:none;gap:8px}
+.party .spr.hero{width:84px;height:98px}.party .spr.slime{width:56px;height:62px}.party .spr.chest{display:none}
+.board{margin:26px 0 22px}
+@media (max-width:980px){.party{display:none}}
+@media (max-width:560px){.head.scene{height:250px;background-size:max(1200px,100%) 200px,64px,600px 400px,auto,auto;background-position:center bottom -70px,calc(100% - 10px) 12px,0 0,0 0,0 0}.scene .eyebrow{margin-top:16px}.scene h1{font-size:24px}}
 </style>
 </head>
 <body>
