@@ -6,7 +6,7 @@
 <title>신수경 포트폴리오</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Jua&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* 레이아웃 아이디어: 가운데 큰 제목 + 4열로 엇갈려 쌓인 빨강·검정 카드 → 카드를 누르면 그 프로젝트 하나만 보여 주는 상세 화면 */
 :root{
@@ -351,6 +351,28 @@ header.top .wrap{height:70px;justify-content:space-between;gap:14px}
 .board{margin:26px 0 22px}
 @media (max-width:980px){.party{display:none}}
 @media (max-width:560px){.head.scene{height:250px;background-size:max(1200px,100%) 200px,64px,600px 400px,auto,auto;background-position:center bottom -70px,calc(100% - 10px) 12px,0 0,0 0,0 0}.scene .eyebrow{margin-top:16px}.scene h1{font-size:24px}}
+/* 가독성 개선: 한글 제목은 Jua, 영문 장식만 Bagel Fat One, 카드·상세 제목은 Noto Sans KR */
+:root{--display:"Jua","Noto Sans KR",sans-serif;--deco:"Bagel Fat One","Jua",sans-serif;
+  --ol:drop-shadow(2px 0 0 #1d1640) drop-shadow(-2px 0 0 #1d1640) drop-shadow(0 2px 0 #1d1640) drop-shadow(0 -2px 0 #1d1640) drop-shadow(0 4px 0 #1d1640)}
+.board b,.card .qn,.pbar .count,.scene .eyebrow,.intro .badge,.lv b,#v-contact .eyebrow{font-family:var(--deco);font-weight:400!important}
+.t1{background-image:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;filter:none;text-shadow:var(--ts)}
+.t2{background-image:linear-gradient(180deg,#fff3a6 0,#ffd23f 55%,#ffb021 100%)}
+.scene h1,.intro h2,#v-contact h1{letter-spacing:.01em!important;word-break:keep-all}
+.scene h1{font-size:clamp(28px,3.8vw,44px);line-height:1.25}
+.scene h1 .t1{font-size:.72em}
+.card h3,.proj h3,.plist .proj h3,.galh{font-family:var(--font);font-weight:800!important;letter-spacing:-.02em!important;word-break:keep-all}
+.card h3{font-size:21px;line-height:1.35}
+.card .sub{font-size:14px;font-weight:700;color:#4a3f78;word-break:keep-all}
+.proj h3{font-size:26px}
+.galh{font-size:20px}
+.card .arrow,.star>div>b{font-family:var(--font);font-weight:800}
+.card .arrow{font-size:15px;text-shadow:0 1px 0 var(--edge)}
+.star>div>b{font-size:14px;text-shadow:0 1px 0 var(--edge)}
+.pts{font-size:16px;line-height:1.75}
+.proj .meta{font-weight:700}
+.shot figcaption{font-weight:800}
+.brand b{font-family:var(--display);font-size:24px}
+.load span{font-size:13px}
 </style>
 </head>
 <body>
